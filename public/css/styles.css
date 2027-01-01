@@ -449,6 +449,15 @@ body.hide-coords .coord {
   max-width: 80%;
 }
 
+.overlay-card .btn {
+  display: block;
+  width: 100%;
+}
+
+.overlay-card .btn + .btn {
+  margin-top: 8px;
+}
+
 .overlay-text {
   margin: 0 0 14px;
   font-size: 17px;
@@ -465,7 +474,7 @@ body.hide-coords .coord {
 
 .status-card,
 .moves-card,
-.nav-card,
+.takeback-card,
 .tools-card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -579,10 +588,50 @@ body.hide-coords .coord {
 
 /* ---------------------------------------------------------------- controls */
 
-.nav-card {
+/* Right under the board, so the position stays in view while stepping through
+   it. `manipulation` stops quick taps from zooming the page on iOS. */
+.nav-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1.3fr minmax(98px, 1.5fr) 1.3fr 1fr;
+  /* On a short screen the board gets narrow; the buttons stay thumb-sized. */
+  align-self: center;
+  width: max(100%, min(92vw, 350px));
+  align-items: center;
   gap: 6px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav-where {
+  margin: 0;
+  text-align: center;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-move,
+.nav-count {
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-move {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-count {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.nav-bar.behind .nav-move {
+  color: var(--warn);
+}
+
+.takeback-card .btn {
+  width: 100%;
 }
 
 .btn {
@@ -619,12 +668,19 @@ body.hide-coords .coord {
 }
 
 .btn.nav {
-  padding: 8px 0;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.btn.nav.wide {
-  grid-column: 1 / -1;
+.btn.nav svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
 }
 
 .btn.small {
@@ -1306,6 +1362,7 @@ body.hide-coords .coord {
 
   body.chat-open .app-header,
   body.chat-open .app-footer,
+  body.chat-open .nav-bar,
   body.chat-open .chat-peek {
     display: none;
   }
