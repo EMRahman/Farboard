@@ -54,7 +54,8 @@
     preview: false, // true when showing moves for the side NOT to move
     orientation: 'w',
     showCoords: true,
-    pendingPromotion: null
+    pendingPromotion: null,
+    reviewing: false // the game-over card has been put away to look at the board
   };
 
   var el = {};
@@ -90,6 +91,12 @@
     el.overlay = $('boardOverlay');
     el.overlayText = $('overlayText');
     el.overlayNewGame = $('overlayNewGame');
+    el.overlayReview = $('overlayReview');
+    el.rematchButtons = $('rematchButtons');
+    el.rematchBtn = $('rematchBtn');
+    el.navBar = $('navBar');
+    el.navMove = $('navMove');
+    el.navCount = $('navCount');
     el.toast = $('boardToast');
     el.promotionBackdrop = $('promotionBackdrop');
     el.promotionChoices = $('promotionChoices');
@@ -263,7 +270,8 @@
   function renderHint(piece, name) {
     if (!piece) {
       el.hint.textContent = viewingHistory()
-        ? 'You are looking at an earlier position. Jump to the latest move to keep playing.'
+        ? 'You are looking at an earlier position.' +
+          (state.reviewing ? '' : ' Jump to the latest move to keep playing.')
         : idleHint();
       el.hint.classList.remove('preview');
       return;
@@ -391,6 +399,9 @@
   }
 
   function goToPly(ply) {
+    // Stepping away from a finished game puts its result card away for good,
+    // so that stepping forward again shows the final position, not the card.
+    if (!el.overlay.hidden) state.reviewing = true;
     while (state.game.moveCount() > ply && stepBack()) {
       /* rewind */
     }
@@ -429,12 +440,17 @@
     el.status.classList.toggle('check', !!status.check && !over);
     el.status.classList.toggle('over', over);
 
-    var showOverlay = !!online && !!online.color && over && !viewingHistory();
+    // A new game or a take-back: the next result gets its card again.
+    if (!over && !viewingHistory()) state.reviewing = false;
+
+    var showOverlay = !!online && !!online.color && over && !viewingHistory() && !state.reviewing;
     el.overlay.hidden = !showOverlay;
-    if (showOverlay) {
-      el.overlayText.textContent = text;
-      el.overlayNewGame.textContent = online.peerLeft ? 'New invite' : 'Rematch (swap colours)';
-    }
+    el.overlayText.textContent = text;
+    el.overlayReview.hidden = totalPlies() === 0;
+    // With the card put away, what it offered moves to the game's own card.
+    el.rematchButtons.hidden = !state.reviewing;
+    el.overlayNewGame.textContent = el.rematchBtn.textContent =
+      online && online.peerLeft ? 'New invite' : 'Rematch (swap colours)';
   }
 
   function renderStrips() {
@@ -543,6 +559,14 @@
     el.forwardBtn.disabled = atEnd;
     el.lastBtn.disabled = atEnd;
     el.undoBtn.disabled = !online || !online.canTakeBack;
+
+    var ply = state.game.moveCount();
+    var move = lastPlayedMove();
+    el.navMove.textContent = move
+      ? Math.ceil(ply / 2) + (move.color === 'w' ? '. ' : '… ') + move.san
+      : 'Start';
+    el.navCount.textContent = ply + ' / ' + totalPlies();
+    el.navBar.classList.toggle('behind', !atEnd);
   }
 
   function render() {
@@ -757,6 +781,11 @@
 
     $('flipBtn').addEventListener('click', flip);
     el.overlayNewGame.addEventListener('click', newGame);
+    el.rematchBtn.addEventListener('click', newGame);
+    el.overlayReview.addEventListener('click', function () {
+      state.reviewing = true;
+      render();
+    });
 
     el.showCoords.addEventListener('change', function () {
       state.showCoords = el.showCoords.checked;

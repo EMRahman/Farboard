@@ -57,8 +57,10 @@ app walks you through it under **Get your own copy**.
 - **Game events show on the board**: your opponent's move, their requests and
   their answers, so you see them without looking away.
 - **Move list** in standard notation (`e4`, `Nf3`, `O-O`, `exd5`, `hxg8=Q+`).
-  Step through the game with the arrow buttons, the arrow keys, or by tapping
-  any move; new moves keep arriving while you look back.
+  Step through the game with the arrow buttons under the board, the arrow keys,
+  or by tapping any move; new moves keep arriving while you look back.
+- **See how it ended.** When a game is over, **Review moves** puts the result
+  away so you can see the final position and step back from it.
 - **Captured pieces and points.** Each player's strip shows the pieces they
   have taken and their material lead (`+3`), using the usual values —
   pawn 1, knight and bishop 3, rook 5, queen 9.

@@ -63,6 +63,7 @@
             <div class="overlay-card">
               <p class="overlay-text" id="overlayText"></p>
               <button type="button" class="btn btn-primary" id="overlayNewGame">Rematch (swap colours)</button>
+              <button type="button" class="btn" id="overlayReview">Review moves</button>
             </div>
           </div>
         </div>
@@ -75,6 +76,17 @@
           <div class="captured" aria-label="Pieces captured"></div>
           <div class="lead" aria-live="polite"></div>
           <p class="board-toast" id="boardToast" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="nav-bar game-only" id="navBar" role="group" aria-label="Move navigation">
+          <button type="button" class="btn nav" id="firstBtn" title="Jump to the start" aria-label="Jump to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z" /></svg></button>
+          <button type="button" class="btn nav" id="backBtn" title="Step back (←)" aria-label="Step back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v16L6 12z" /></svg></button>
+          <p class="nav-where">
+            <span class="nav-move" id="navMove"></span>
+            <span class="nav-count" id="navCount"></span>
+          </p>
+          <button type="button" class="btn nav" id="forwardBtn" title="Step forward (→)" aria-label="Step forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l11-8z" /></svg></button>
+          <button type="button" class="btn nav" id="lastBtn" title="Jump to the latest move" aria-label="Jump to the latest move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z" /></svg></button>
         </div>
 
         <button type="button" class="chat-peek" id="chatPeek" aria-controls="chatCard" aria-expanded="false" hidden>
@@ -177,6 +189,9 @@
             <button type="button" class="btn small" id="drawBtn">Offer draw</button>
             <button type="button" class="btn small" id="resignBtn">Resign</button>
           </div>
+          <div class="tool-buttons" id="rematchButtons" hidden>
+            <button type="button" class="btn small btn-primary" id="rematchBtn">Rematch (swap colours)</button>
+          </div>
           <div class="tool-buttons">
             <button type="button" class="btn small" id="reconnectBtn" hidden>Reconnect</button>
             <button type="button" class="btn small" id="inviteAgainBtn" hidden>Invite link</button>
@@ -218,12 +233,8 @@
           <p class="empty-moves" id="emptyMoves">No moves yet.</p>
         </div>
 
-        <div class="nav-card game-only" role="group" aria-label="Move navigation">
-          <button type="button" class="btn nav" id="firstBtn" title="Jump to the start">⏮</button>
-          <button type="button" class="btn nav" id="backBtn" title="Step back (←)">◀</button>
-          <button type="button" class="btn nav" id="forwardBtn" title="Step forward (→)">▶</button>
-          <button type="button" class="btn nav" id="lastBtn" title="Jump to the latest move">⏭</button>
-          <button type="button" class="btn nav wide" id="undoBtn" title="Ask your opponent to take back your last move (Ctrl+Z)">
+        <div class="takeback-card game-only">
+          <button type="button" class="btn" id="undoBtn" title="Ask your opponent to take back your last move (Ctrl+Z)">
             Ask to take back
           </button>
         </div>
